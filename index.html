@@ -42,12 +42,13 @@ p{margin:0 0 1em}
 .hero p.lead{font-size:20px;color:var(--muted);max-width:32em;margin:0 auto}
 #diagnostico{margin:24px auto}
 .qcard{background:#fff;border:2px solid var(--pink);padding:32px}
+.meta{font-weight:700;color:var(--plum);margin:18px 0 0}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px auto}
 .steps div{background:var(--pink);border-radius:22px;padding:20px;text-align:center;font-weight:600;color:var(--plum);line-height:1.4}
 .steps b{display:block;font:700 34px var(--script);color:var(--rose);line-height:1;margin-bottom:6px}
 .mlink{display:block;text-decoration:none;text-align:center;background:var(--pink);color:var(--plum);border:2px solid var(--plum);border-radius:26px;padding:26px 24px;margin:32px auto;box-shadow:0 8px 24px rgba(91,42,102,.15);transition:transform .2s}
 .mlink:hover,.mlink:focus-visible{transform:translateY(-2px);outline:3px solid var(--rose);outline-offset:3px}
-.mlink strong{display:block;font:700 clamp(28px,6vw,36px)/1.1 var(--script);margin-bottom:6px}
+.mlink strong{display:block;font:700 clamp(28px,6vw,36px)/1.2 var(--script)}
 .mlink span{font-weight:600;font-size:17px}
 .about{display:flex;gap:20px;align-items:center;background:var(--plum);color:#fff;margin:32px auto 24px}
 .about img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--pink)}
@@ -90,26 +91,21 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:8px 20px 48px
   <p class="who">Claudia Sanches · Terapeuta e Mentora em relacionamentos e desenvolvimento pessoal</p>
   <p class="kicker">Diagnóstico emocional gratuito</p>
   <h1>Faça seu diagnóstico emocional aqui e descubra seus bloqueios emocionais</h1>
-  <p class="lead">São 10 perguntas rápidas. Você recebe o seu resultado na hora, na tela do celular: seus pontos fortes, suas dores e onde vale olhar com mais cuidado.</p>
+  <p class="lead">Com o diagnóstico, descubra os bloqueios que impedem você de ter um relacionamento sério e saudável.</p>
+  <p class="meta">10 perguntas | resultado na tela do seu celular</p>
 </header>
 
 <section class="wrap" id="diagnostico" aria-label="Diagnóstico emocional">
   <div class="box qcard"><div id="diag-app"></div></div>
 </section>
 
-<section class="wrap steps" aria-label="Como funciona">
-  <div><b>1</b>Informe seus dados e responda 10 perguntas</div>
-  <div><b>2</b>Veja o resultado na hora, na tela do celular</div>
-  <div><b>3</b>Entenda seus padrões e seus próximos passos</div>
-</section>
-
 <div class="wrap">
-  <a class="mlink" href="/como-funciona.html"><strong>Conheça a Mentoria em Relacionamentos &rarr;</strong><span>Veja como funciona o acompanhamento e escolha o momento que mais se parece com o seu.</span></a>
+  <a class="mlink" href="/como-funciona.html"><strong>Escolha o momento que mais se parece com o seu e já veja dicas que vão te ajudar &rarr;</strong></a>
 
   <section class="box about">
     <img src="/foto-claudia.jpg" alt="Claudia Sanches" width="84" height="84" loading="lazy">
     <div>
-      <p>Sou terapeuta e Mentora em relacionamentos e desenvolvimento pessoal, com formação em psicologia positiva, ThetaHealer (terapia energética) e especialista em PNL. Trabalho há 10 anos com terapia e autoconhecimento, ajudando pessoas a superarem desafios pessoais.</p>
+      <p>Sou terapeuta e Mentora em relacionamentos e desenvolvimento pessoal, com formação em psicologia positiva, Coaching, ThetaHealer (terapia energética) e especialista em Reprogramação da mente (PNL). Trabalho há 10 anos com terapia e autoconhecimento, ajudando pessoas a superarem desafios e na transformação pessoal.</p>
       <a class="btn" href="https://wa.me/5521975206104?text=Oi%2C%20Claudia!%20Vim%20pelo%20Instagram%20e%20quero%20saber%20mais%20sobre%20a%20mentoria." target="_blank" rel="noopener">Falar com a Claudia no WhatsApp</a>
     </div>
   </section>
@@ -158,19 +154,20 @@ const DICA = {vinculo:"Observe, nas próximas semanas, o que acontece no seu cor
 // ====== FIM DA CONFIGURAÇÃO ======
 function goTop(){var e=document.getElementById("diagnostico");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})}
 const app=document.getElementById("diag-app");
-let S={step:"intro",i:0,a:[],nome:"",wa:"",em:""};
+let S={step:"q",i:0,a:[],nome:"",wa:"",em:""};
 function send(p){try{fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).catch(()=>{})}catch(e){}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function render(){
- if(S.step==="intro"){
-  app.innerHTML=`<p style="margin:0">Preencha seus dados para começar. O relatório aparece ao final das ${Q.length} perguntas.</p><label for="n">Seu nome</label><input id="n" value="${esc(S.nome)}" autocomplete="given-name"><label for="w">Seu WhatsApp (com DDD)</label><input id="w" type="tel" inputmode="tel" value="${esc(S.wa)}" autocomplete="tel" placeholder="21 99999-9999"><label for="e">Seu e-mail (opcional)</label><input id="e" type="email" value="${esc(S.em)}" autocomplete="email"><div id="err" role="alert" style="color:var(--acc);font-weight:600;margin-top:12px"></div><div class="row"><button class="qbtn" id="go">Começar</button></div><small>Ao continuar, você autoriza que a mentora entre em contato com você sobre seu resultado e sobre a mentoria. Este material é uma ferramenta de autoconhecimento e não substitui avaliação psicológica ou psiquiátrica.</small>`;
-  document.getElementById("go").onclick=()=>{S.nome=document.getElementById("n").value.trim();S.wa=document.getElementById("w").value.trim();S.em=document.getElementById("e").value.trim();if(!S.nome||S.wa.replace(/\D/g,"").length<10){document.getElementById("err").textContent="Informe seu nome e um WhatsApp válido com DDD.";return}send({etapa:"inicio",nome:S.nome,whatsapp:S.wa,email:S.em,origem:"mapa-padroes-amor"});S.step="q";S.i=0;render()};
+ if(S.step==="lead"){
+  app.innerHTML=`<div class="tag">QUASE LÁ</div><h2>Para ver seu resultado, informe seu nome e WhatsApp</h2><label for="n">Seu nome</label><input id="n" value="${esc(S.nome)}" autocomplete="given-name"><label for="w">Seu WhatsApp (com DDD)</label><input id="w" type="tel" inputmode="tel" value="${esc(S.wa)}" autocomplete="tel" placeholder="21 99999-9999"><div id="err" role="alert" style="color:var(--rose);font-weight:700;margin-top:12px"></div><div class="row"><button class="qbtn ghost" id="bk">Voltar</button><button class="qbtn" id="go">Ver meu resultado</button></div><small>Ao continuar, você autoriza que a Claudia entre em contato pelo WhatsApp sobre o seu resultado e a mentoria.</small>`;
+  document.getElementById("bk").onclick=()=>{S.step="q";S.i=Q.length-1;render()};
+  document.getElementById("go").onclick=()=>{S.nome=document.getElementById("n").value.trim();S.wa=document.getElementById("w").value.trim();if(!S.nome||S.wa.replace(/\D/g,"").length<10){document.getElementById("err").textContent="Informe seu nome e um WhatsApp válido com DDD.";return}S.step="res";render();goTop()};
  } else if(S.step==="q"){
   const q=Q[S.i],sel=S.a[S.i];
-  app.innerHTML=`<div class="tag">PERGUNTA ${S.i+1} DE ${Q.length}</div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.length}" aria-valuenow="${S.i+1}"><i style="width:${(S.i+1)/Q.length*100}%"></i></div><h2>${esc(q.t)}</h2>${q.o.map((o,k)=>`<button class="opt${sel===k?" sel":""}" data-k="${k}">${esc(o[0])}</button>`).join("")}<div class="row"><button class="qbtn ghost" id="bk"${S.i===0?" disabled":""}>Voltar</button><button class="qbtn" id="nx"${sel===undefined?" disabled":""}>${S.i===Q.length-1?"Ver meu relatório":"Próxima"}</button></div>`;
+  app.innerHTML=`<div class="tag">PERGUNTA ${S.i+1} DE ${Q.length}</div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.length}" aria-valuenow="${S.i+1}"><i style="width:${(S.i+1)/Q.length*100}%"></i></div><h2>${esc(q.t)}</h2>${q.o.map((o,k)=>`<button class="opt${sel===k?" sel":""}" data-k="${k}">${esc(o[0])}</button>`).join("")}<div class="row"><button class="qbtn ghost" id="bk"${S.i===0?" disabled":""}>Voltar</button><button class="qbtn" id="nx"${sel===undefined?" disabled":""}>${S.i===Q.length-1?"Continuar":"Próxima"}</button></div>`;
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.a[S.i]=+b.dataset.k;render()});
   document.getElementById("bk").onclick=()=>{S.i--;render()};
-  document.getElementById("nx").onclick=()=>{if(S.i===Q.length-1)S.step="res";else S.i++;render();goTop()};
+  document.getElementById("nx").onclick=()=>{if(S.i===Q.length-1)S.step="lead";else S.i++;render();goTop()};
  } else { result(); }
 }
 function result(){
@@ -190,7 +187,7 @@ function result(){
  }
  const msg=encodeURIComponent(`Olá! Sou ${S.nome}. Fiz o diagnóstico gratuito de padrões emocionais e meu índice foi ${total}%. Gostaria de conversar sobre a mentoria.`);
  app.innerHTML=`<div class="tag">SEU RELATÓRIO</div><h2>Seu mapa emocional</h2><div class="card"><h3>Perfil geral</h3><p>${perfil}</p></div><h3 style="margin-top:28px;font-size:26px">Por área</h3>${rows.map(r=>`<div class="card"><div class="lvl">${r.txt[1].toUpperCase()}</div><h3>${D[r.k].n}</h3><div class="meter"><i style="width:${Math.max(6,Math.round(r.p*100))}%"></i></div><p>${r.txt[0]}</p></div>`).join("")}<h3 style="margin-top:28px;font-size:26px">Pontos de atenção</h3>${focus.map(r=>`<div class="card"><h3>${D[r.k].n}</h3><p>${DICA[r.k]}</p></div>`).join("")}<div class="cta"><h3 style="font-family:Fraunces,Georgia,serif;font-size:22px;margin:0 0 8px">Quer ir mais fundo?</h3><p style="margin:0 0 16px">Na mentoria, trabalhamos a origem desses padrões e construímos, passo a passo, relações mais saudáveis.</p><div class="row" style="margin-top:0">${WHATSAPP?`<a class="qbtn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://wa.me/${WHATSAPP}?text=${msg}" target="_blank" rel="noopener">Falar pelo WhatsApp</a>`:""}<button class="qbtn ghost" id="rs">Refazer o teste</button></div></div><small>Este relatório é uma ferramenta de autoconhecimento e não constitui diagnóstico clínico. Em caso de sofrimento intenso, procure um profissional de saúde mental.</small>`;
- document.getElementById("rs").onclick=()=>{S={step:"intro",i:0,a:[],nome:S.nome,wa:S.wa,em:S.em};render();goTop()};
+ document.getElementById("rs").onclick=()=>{S={step:"q",i:0,a:[],nome:S.nome,wa:S.wa,em:""};render();goTop()};
  goTop();
 }
 render();
